@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Book Car</title>
+</head>
+<body>
+
+    <h2>Book Car: {{ car.brand }} {{ car.name }}</h2>
+
+    <!-- Display messages -->
+    {% if messages %}
+        {% for message in messages %}
+            <p style="color: red;">{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+
+    <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Book Now</button>
+    <a href="{% url 'car_list' %}">Back to Car List</a>
+</form>
+
+</body>
+</html>

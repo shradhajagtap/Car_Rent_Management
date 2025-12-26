@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Bookings</title>
+</head>
+<body>
+
+    <h2>My Bookings</h2>
+
+    <!-- Display messages -->
+    {% if messages %}
+        {% for message in messages %}
+            <p style="color: green;">{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+
+    {% if bookings %}
+        <table border="1" cellpadding="10">
+            <thead>
+                <tr>
+                    <th>Car</th>
+                    <th>Start Date</th>
+                    <th>End Date</th>
+                    <th>Total Price</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for booking in bookings %}
+                <tr>
+                    <td>{{ booking.car.brand }} {{ booking.car.name }}</td>
+                    <td>{{ booking.start_date }}</td>
+                    <td>{{ booking.end_date }}</td>
+                    <td>{{ booking.total_price }}</td>
+                    <td>{{ booking.status }}</td>
+                    <td>
+                        {% if booking.status != 'Cancelled' and booking.status != 'Completed' %}
+                            <a href="{% url 'cancel_booking' booking.id %}">Cancel</a> |
+                            <a href="{% url 'make_payment' booking.id %}">Pay</a>
+                        {% else %}
+                            N/A
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>You have no bookings.</p>
+    {% endif %}
+
+    <a href="{% url 'car_list' %}">Back to Car List</a>
+
+</body>
+</html>

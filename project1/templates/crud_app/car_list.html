@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Car List</title>
+</head>
+<body>
+
+    <h2>Available Cars</h2>
+
+    <!-- Messages -->
+    {% if messages %}
+        {% for message in messages %}
+            <p style="color: green;">{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+
+    <a href="{% url 'add_car' %}">Add New Car</a>
+    <br><br>
+
+    <table border="1" cellpadding="10">
+        <thead>
+            <tr>
+                <th>Image</th>
+                <th>Brand</th>
+                <th>Name</th>
+                <th>Model</th>
+                <th>Price/Day</th>
+                <th>Fuel Type</th>
+                <th>Availability</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for car in cars %}
+            <tr>
+                <td>
+                    {% if car.image %}
+                        <img src="{{ car.image.url }}" alt="{{ car.name }}" width="100">
+                    {% else %}
+                        No Image
+                    {% endif %}
+                </td>
+                <td>{{ car.brand }}</td>
+                <td>{{ car.name }}</td>
+                <td>{{ car.model }}</td>
+                <td>{{ car.price_per_day }}</td>
+                <td>{{ car.fuel_type }}</td>
+<td>
+        {% if car.is_available %}
+            <a href="{% url 'book_car' car.id %}">Book Now</a>
+        {% else %}
+            Not Available
+        {% endif %}
+    </td>                <td>
+                    <a href="{% url 'update_car' car.id %}">Edit</a> |
+                    <a href="{% url 'delete_car' car.id %}">Delete</a>
+                    {% if car.is_available %}
+                        | <a href="{% url 'book_car' car.id %}">Book</a>
+                    {% endif %}
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="8">No cars available.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</body>
+</html>
